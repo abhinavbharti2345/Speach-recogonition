@@ -1,8 +1,9 @@
+/* ===== GLOBAL ===== */
 body {
   margin: 0;
   padding: 0;
-  background: #0e0e0e;
-  font-family: Arial, sans-serif;
+  background: linear-gradient(140deg, #0d0d0d, #111827, #0a0a0a);
+  font-family: "Poppins", Arial, sans-serif;
   color: white;
   display: flex;
   justify-content: center;
@@ -10,78 +11,157 @@ body {
   height: 100vh;
 }
 
+/* ===== MAIN CONTAINER ===== */
 .container {
   width: 90%;
-  max-width: 600px;
-  padding: 20px;
-  background: #1a1a1a;
-  border-radius: 10px;
-  box-shadow: 0px 0px 20px #000;
+  max-width: 620px;
+  padding: 30px;
+  border-radius: 22px;
+
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 0 25px rgba(0, 0, 0, 0.6),
+    0 0 35px rgba(59, 130, 246, 0.15);
+
+  transition: 0.3s ease;
 }
 
+.container:hover {
+  box-shadow:
+    0 0 30px rgba(0, 0, 0, 0.7),
+    0 0 45px rgba(59, 130, 246, 0.3);
+}
+
+/* ===== TITLE ===== */
 h2 {
   text-align: center;
+  font-weight: 600;
+  font-size: 26px;
   margin-top: 0;
+  letter-spacing: 0.6px;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
 }
 
+/* ===== TEXT AREA ===== */
 textarea {
   width: 100%;
-  height: 200px;
+  height: 230px;
   padding: 15px;
-  border-radius: 12px;      /* smoother rounded corners */
-  border: 2px solid #ccc;   /* light border for symmetry */
+  border-radius: 15px;
+
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  border: 1.2px solid rgba(255, 255, 255, 0.18);
   outline: none;
   font-size: 16px;
   resize: none;
-  box-sizing: border-box;   /* IMPORTANT: fixes symmetry */
+  box-sizing: border-box;
+  color: #eee;
+
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+  transition: 0.3s ease;
 }
 
+textarea:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.4),
+              inset 0 0 12px rgba(0, 0, 0, 0.6);
+}
 
-
+/* ===== BUTTONS ===== */
 .btn-row {
   display: flex;
   justify-content: space-between;
+  gap: 12px;
+  margin-top: 15px;
 }
 
 button {
-  width: 48%;
-  padding: 12px;
+  flex: 1;
+  padding: 14px;
   font-size: 16px;
   border: none;
-  border-radius: 6px;
+  border-radius: 14px;
   cursor: pointer;
-  margin-top: 10px;
-  font-weight: bold;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  color: white;
+  transition: 0.25s ease;
 }
 
+button:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Button colors */
 .start {
-  background: #1db954;
-  color: white;
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.4);
+}
+
+.start:hover {
+  box-shadow: 0 0 18px rgba(34, 197, 94, 0.6);
 }
 
 .stop {
-  background: #e53935;
-  color: white;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.4);
+}
+
+.stop:hover {
+  box-shadow: 0 0 18px rgba(239, 68, 68, 0.6);
 }
 
 .save {
   width: 100%;
-  background: #3b82f6;
-  color: white;
-  margin-top: 10px;
+  margin-top: 15px;
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.4);
 }
 
+.save:hover {
+  box-shadow: 0 0 18px rgba(59, 130, 246, 0.6);
+}
+
+/* ===== NOTES SECTION ===== */
 .notes {
-  background: #111;
-  padding: 10px;
-  margin-top: 15px;
-  border-radius: 6px;
-  min-height: 80px;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 14px;
+  margin-top: 20px;
+  border-radius: 14px;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  min-height: 90px;
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.4);
 }
 
 .note-item {
-  background: #222;
-  padding: 8px;
-  margin: 5px 0;
-  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.09);
+  padding: 10px;
+  margin: 7px 0;
+  border-radius: 10px;
+  font-size: 14px;
+  letter-spacing: 0.4px;
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: 0.25s ease;
+}
+
+.note-item:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: scale(1.02);
 }
